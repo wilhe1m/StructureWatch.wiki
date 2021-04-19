@@ -10,7 +10,9 @@ This leads to obvious issues if using a fully shared instance. There fore you sh
 
 The easiest option is to simply use http basic authentication to keep people without the password out. As a general rule, http basic should be implemented over https. This means that you probably want to setup a simple reverse proxy to manage certificates and authentication/authorization.
 
-For this example we will use nginx for the proxy. sample config files are provided in the /Scripts folder
+For this example we will use nginx for the proxy. sample config files are provided in the /Scripts folder.
+
+This is a simplified view of what you will need to do. If you are a linux rookie you may need to get more help on this stuff. I intended to write a full bash script that automated this but then realized that was not how I wanted to spend my time. Instead this guide is  the sad replacement.
 
 ## Steps 
 Assumes debian/ubuntu
@@ -30,6 +32,7 @@ Assumes debian/ubuntu
 > You will probably want a dedicated structurewatch user using useradd
 > The sample service file should run structure watch automagicaly once you set the path correctly.
 > By default it will run on port 5000 http. There is no reason you can use https but it is slower. and since we are assuming that things are local there is not really a good reason to encrypt traffic on the same server.
+> You will then need to add the service to systemd. `sudo systemctl install strcutrewatch.service`
 5. Configure nginx as a reverse proxy
 > a sample config file is provided in /Scripts. The highlights are basically [force http basic ](https://docs.nginx.com/nginx/admin-guide/security-controls/configuring-http-basic-authentication/), and proxy to [http://127.0.0.1:5000](https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/)
 > as always you can edit /etc/nginx/sites-available/default or create a site in the same folder and then symlink to /etc/nginx/sites-enabled
