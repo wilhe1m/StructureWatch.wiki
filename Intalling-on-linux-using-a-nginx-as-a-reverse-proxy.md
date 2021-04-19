@@ -37,7 +37,7 @@ Assumes debian/ubuntu
 6. GET SSL
 > This will get youa  free certificate that will encrypt data and prevent nerds from spying on your password.
 > `sudo apt install certbot python3-certbot-nginx`
-> then you just `sudo certbot` and follow the prompts. Lo, you have ssl.
+> then you just `sudo certbot --nginx` and follow the prompts. Lo, you have ssl.
 7. Final thoughts.
 > People hate remembering passwords. So, don't forget you can make urls like: https://username:password@sw.mycorp.space and people won't even now that they logged in.
 
