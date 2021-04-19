@@ -31,7 +31,7 @@ Assumes debian/ubuntu
 > The sample service file should run structure watch automagicaly once you set the path correctly.
 > By default it will run on port 5000 http. There is no reason you can use https but it is slower. and since we are assuming that things are local there is not really a good reason to encrypt traffic on the same server.
 5. Configure nginx as a reverse proxy
-> a sample config file is provided in /Scripts. The highlights are basically force http basic, 
+> a sample config file is provided in /Scripts. The highlights are basically [force http basic ](https://docs.nginx.com/nginx/admin-guide/security-controls/configuring-http-basic-authentication/), and proxy to [http://127.0.0.1:5000](https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/)
 > as always you can edit /etc/nginx/sites-available/default or create a site in the same folder and then symlink to /etc/nginx/sites-enabled
 > at this point the stucture watch instance should be available via http. you can confirm this is the case by visiting the url you spcificied in your config file.
 6. GET SSL
