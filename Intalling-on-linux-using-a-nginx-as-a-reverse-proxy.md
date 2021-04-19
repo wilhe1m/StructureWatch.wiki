@@ -27,6 +27,7 @@ Assumes debian/ubuntu
 3. Download Structure watch
 > Getting the executable is left as an exercise to the reader. The simplest option is to get the latest release for linux via wget and then unzip the releases should not require dotnet to be installed on the server.
 4. Configure SW service file
+> You will probably want a dedicated structurewatch user using useradd
 > The sample service file should run structure watch automagicaly once you set the path correctly.
 > By default it will run on port 5000 http. There is no reason you can use https but it is slower. and since we are assuming that things are local there is not really a good reason to encrypt traffic on the same server.
 5. Configure nginx as a reverse proxy
