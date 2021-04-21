@@ -29,6 +29,13 @@ Assumes debian/ubuntu
 3. Download Structure watch
 > Getting the executable is left as an exercise to the reader. The simplest option is to get the latest release for linux via wget and then unzip the releases should not require dotnet to be installed on the server.
 4. Configure SW service file
+> You will need to editting the appconfig.json file to use a new app_id from [eveonline developers site](https://developers.eveonline.com/). the defautl is to redirect to localhost:5000/api/SSO, and you will need to point it to the correct path. on your server when creating a new application the copy in the client and Secret as well the callbackurl into the config file. The lines to edit are below:
+
+`````
+"ClientId": "xxx",
+"SecretKey": "xxx",
+"CallbackUrl": "https://localhost:5001/api/SSO",
+`````  
 > You will probably want a dedicated structurewatch user using useradd
 > The sample service file should run structure watch automagicaly once you set the path correctly.
 > By default it will run on port 5000 http. There is no reason you can use https but it is slower. and since we are assuming that things are local there is not really a good reason to encrypt traffic on the same server.
